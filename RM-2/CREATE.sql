@@ -2,13 +2,11 @@ CREATE DATABASE sekolah_sql;
 
 USE sekolah_sql;
 
--- Tabel jurusan
 CREATE TABLE jurusan (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nama_jurusan VARCHAR(100) NOT NULL UNIQUE
 );
 
--- Tabel kelas
 CREATE TABLE kelas (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nama_kelas VARCHAR(50) NOT NULL,
@@ -19,7 +17,6 @@ CREATE TABLE kelas (
         REFERENCES jurusan(id)
 );
 
--- Tabel siswa
 CREATE TABLE siswa (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nisn VARCHAR(20) NOT NULL UNIQUE,
