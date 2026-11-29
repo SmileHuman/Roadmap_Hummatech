@@ -3,28 +3,28 @@
 namespace App\Http\Controllers;
 
 use App\Models\ModelSiswa;
-use Exception;
 use Illuminate\Http\Request;
 
 class SiswaController extends Controller
 {
     public function index()
     {
-        try {
-            $data = ModelSiswa::all();
+        $data = ModelSiswa::all();
 
-            return response()->json([
-                'data' => $data
-            ], 200);
-        } catch (Exception $e) {
-            return response()->json([
-                'message' => 'Terjadi kesalahan saat mengambil data'
-            ], 500);
-        }
+        return response()->json([
+            'status' => 'success',
+            'data'   => $data,
+        ], 200);
     }
 
     public function show(string $id)
     {
+        if (!ctype_digit($id)) {
+            return response()->json([
+                'message' => 'ID tidak valid'
+            ], 400);
+        }
+
         $data = ModelSiswa::find($id);
 
         if (!$data) {
@@ -40,13 +40,13 @@ class SiswaController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'nisn'  => 'required|string|unique:data_siswa,nisn',
-            'nama'  => 'required|string',
-            'kelas' => 'required|string',
+        $data = $request->validate([
+            'nisn' => 'required|string|unique:data_siswa,nisn',
+            'nama' => 'required|string|max:255',
+            'nilai' => 'required|numeric|min:0|max:100',
         ]);
 
-        $siswa = ModelSiswa::create($validated);
+        $siswa = ModelSiswa::create($data);
 
         return response()->json([
             'status'  => 'success',
@@ -57,42 +57,42 @@ class SiswaController extends Controller
 
     public function update(Request $request, string $id)
     {
-        $data = ModelSiswa::find($id);
-
-        if (!$data) {
+        if (!ctype_digit($id)) {
             return response()->json([
-                'message' => 'Data siswa tidak ditemukan'
+                'message' => 'ID tidak valid'
+            ], 400);
+        }
+
+        $data = $request->validate([
+            'nisn' => 'sometimes|required|string|unique:data_siswa,nisn',
+            'nama' => 'sometimes|required|string|max:255',
+            'nilai' => 'sometimes|required|numeric|min:0|max:100',
+        ]);
+
+        $siswa = ModelSiswa::find($id);
+
+        if (!$siswa) {
+            return response()->json([
+                'message' => 'Data tidak ditemukan'
             ], 404);
         }
 
-        $validated = $request->validate([
-            'nisn'  => 'required|string',
-            'nama'  => 'required|string',
-            'kelas' => 'required|string'
-        ]);
-
-        $cekSiswa = ModelSiswa::where('nisn', $validated['nisn'])
-            ->where('id', '!=', $id)
-            ->first();
-
-        if ($cekSiswa) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'NISN sudah digunakan siswa lain'
-            ], 422);
-        }
-
-        $data->update($validated);
+        $siswa->update($data);
 
         return response()->json([
-            'status' => 'success',
             'message' => 'Data berhasil diperbarui',
-            'data' => $data
+            'data' => $siswa
         ], 200);
     }
 
     public function destroy(string $id)
     {
+        if (!ctype_digit($id)) {
+            return response()->json([
+                'message' => 'ID tidak valid'
+            ], 400);
+        }
+
         $data = ModelSiswa::find($id);
 
         if (!$data) {
