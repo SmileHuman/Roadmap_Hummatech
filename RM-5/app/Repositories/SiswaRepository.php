@@ -12,7 +12,7 @@ class SiswaRepository implements SiswaRepositoryInterface
         return ModelSiswa::all();
     }
 
-    public function show(int $id)
+    public function show(string $id)
     {
         return ModelSiswa::find($id);
     }
@@ -22,7 +22,7 @@ class SiswaRepository implements SiswaRepositoryInterface
         return ModelSiswa::create($data);
     }
 
-    public function update(int $id, array $data)
+    public function update(string $id, array $data)
     {
         $siswa = ModelSiswa::find($id);
 

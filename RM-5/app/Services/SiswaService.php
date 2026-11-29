@@ -15,7 +15,7 @@ class SiswaService
         return $this->repository->index();
     }
 
-    public function show(int $id)
+    public function show(string $id)
     {
         return $this->repository->show($id);
     }
@@ -27,7 +27,7 @@ class SiswaService
         return $this->repository->store($data);
     }
 
-    public function update(int $id, array $data)
+    public function update(string $id, array $data)
     {
         if (array_key_exists('nilai', $data)) {
             $data['status_kompetensi'] = $this->tentukanStatusKompeten((int) $data['nilai']);

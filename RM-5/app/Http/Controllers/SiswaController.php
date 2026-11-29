@@ -27,7 +27,7 @@ class SiswaController extends Controller
             ], 404);
         }
 
-        $data = $this->service->show((int) $id);
+        $data = $this->service->show($id);
 
         if (!$data) {
             return response()->json([
@@ -69,7 +69,7 @@ class SiswaController extends Controller
         'nilai' => 'sometimes|required|numeric|min:0|max:100',
     ]);
 
-    $siswa = $this->service->update((int) $id, $data);
+    $siswa = $this->service->update($id, $data);
 
     if (!$siswa) {
         return response()->json([
