@@ -46,6 +46,14 @@ class SiswaController extends Controller
             'nilai' => 'required|numeric|min:0|max:100',
         ]);
 
+        if ($data['nilai'] >= 90) {
+            $data['status_kompetensi'] = "sangat kompeten";
+        } else if ($data['nilai'] >= 75) {
+            $data['status_kompetensi'] = "kompeten";
+        } else {
+            $data['status_kompetensi'] = "tidak kompeten";
+        }
+
         $siswa = ModelSiswa::create($data);
 
         return response()->json([
@@ -68,6 +76,16 @@ class SiswaController extends Controller
             'nama' => 'sometimes|required|string|max:255',
             'nilai' => 'sometimes|required|numeric|min:0|max:100',
         ]);
+
+        if (array_key_exists('nilai', $data)) {
+            if ($data['nilai'] >= 90) {
+                $data['status_kompetensi'] = "sangat kompeten";
+            } else if ($data['nilai'] >= 75) {
+                $data['status_kompetensi'] = "kompeten";
+            } else {
+                $data['status_kompetensi'] = "tidak kompeten";
+            }
+        }
 
         $siswa = ModelSiswa::find($id);
 
